@@ -34,4 +34,7 @@ for (const html of [indexHtml, clientsHtml, notFoundHtml]) {
   }
 }
 
+const wrangler = await readFile(resolve('wrangler.jsonc'), 'utf8');
+assert.match(wrangler, /"MATRIX_HOMESERVER":\s*"matrix\.urdaibayc\.com"/);
+
 console.log('All hub site checks passed.');
