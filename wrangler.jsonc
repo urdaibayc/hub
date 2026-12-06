@@ -12,7 +12,8 @@
   "vars": {
     "APEX_HOST": "urdaibayc.com",
     "WWW_HOST": "www.urdaibayc.com",
-    "PERSONAL_URL": "https://me.urdaibayc.com/"
+    "PERSONAL_URL": "https://me.urdaibayc.com/",
+    "MATRIX_HOMESERVER": "matrix.urdaibayc.com"
   },
   "routes": [
     { "pattern": "urdaibayc.com", "custom_domain": true },
