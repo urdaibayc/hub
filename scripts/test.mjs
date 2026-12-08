@@ -11,11 +11,14 @@ const robots = await readFile(pub('robots.txt'), 'utf8');
 const sitemap = await readFile(pub('sitemap.xml'), 'utf8');
 
 assert.match(indexHtml, /<title>urdaibayc<\/title>/);
+assert.match(indexHtml, /I help develop spaces where people and\s+systems meet\./);
+assert.match(indexHtml, /Choose where you want to go:/);
 assert.match(indexHtml, /https:\/\/me\.urdaibayc\.com\//);
 assert.match(indexHtml, /href="\/clients"/);
 assert.match(indexHtml, /<link rel="canonical" href="https:\/\/urdaibayc\.com\/" \/>/);
 
 assert.match(clientsHtml, /<meta name="robots" content="noindex, nofollow" \/>/);
+assert.match(clientsHtml, /Delivering change through human comprehension and engineered results\./);
 assert.match(clientsHtml, /https:\/\/coyoacan\.urdaibayc\.com\//);
 assert.match(clientsHtml, /https:\/\/migracion\.urdaibayc\.com\//);
 

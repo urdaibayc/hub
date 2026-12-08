@@ -135,7 +135,13 @@ h1 {
 .lede {
   color: var(--muted);
   max-width: 54ch;
-  margin-bottom: 2.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.prompt-label {
+  color: var(--text);
+  font-weight: 500;
+  margin-bottom: 1.15rem;
 }
 
 .cards {
