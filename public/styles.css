@@ -113,6 +113,18 @@ a:hover {
   text-decoration: none;
 }
 
+.lang-switch {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.12rem 0.45rem;
+}
+
+.lang-switch:hover {
+  border-color: var(--accent);
+}
+
 main {
   flex: 1;
   padding-block: clamp(3rem, 7vw, 5rem);
