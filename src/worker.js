@@ -2,8 +2,9 @@
  * Entry Worker for urdaibayc.com (hub).
  *
  * - Redirects www.urdaibayc.com -> https://urdaibayc.com (301)
- * - Redirects /about -> https://me.urdaibayc.com/ (302)
- * - Reserves /.well-known/matrix/* for Phase 5 when MATRIX_HOMESERVER is set
+ * - Redirects /en/* -> /* (301, canonical English)
+ * - Redirects /about -> https://me.urdaibayc.com/ and /es/about -> https://me.urdaibayc.com/es/ (302)
+ * - Reserves /.well-known/matrix/* when MATRIX_HOMESERVER is set
  * - Serves static assets from ./public via ASSETS
  */
 export default {
@@ -26,9 +27,24 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
+    if (url.pathname === '/en' || url.pathname === '/en/') {
+      const target = new URL('/', url);
+      target.search = url.search;
+      return Response.redirect(target.toString(), 301);
+    }
+
+    if (url.pathname === '/en/clients' || url.pathname === '/en/clients/') {
+      const target = new URL('/clients', url);
+      target.search = url.search;
+      return Response.redirect(target.toString(), 301);
+    }
+
+    const personalBase = (env.PERSONAL_URL || 'https://me.urdaibayc.com/').replace(/\/$/, '');
     if (url.pathname === '/about' || url.pathname === '/about/') {
-      const target = env.PERSONAL_URL || 'https://me.urdaibayc.com/';
-      return Response.redirect(target, 302);
+      return Response.redirect(`${personalBase}/`, 302);
+    }
+    if (url.pathname === '/es/about' || url.pathname === '/es/about/') {
+      return Response.redirect(`${personalBase}/es/`, 302);
     }
 
     if (env.MATRIX_HOMESERVER) {
